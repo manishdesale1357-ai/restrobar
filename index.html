@@ -1,705 +1,597 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>RestroBar</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
- <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
-<style>
-  
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RestroBar</title>
+  <!-- Bootstrap 5.3.3 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Roboto+Slab:wght@100..900&display=swap');
 
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Roboto+Slab:wght@100..900&display=swap');
+    body {
+      font-family: 'Montserrat', sans-serif;
+      overflow-x: hidden;
+    }
 
-  body{
-    margin: 0%;
-    padding: 0%;
-  }
-  #list li{
-padding: 10px;
-  }
-  .btn-custom {
+    /* Hero section with responsive heights */
+    .restimg {
+      min-height: 85vh;
+      background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url("https://luxurylifestyleawards.com/wp-content/uploads/2025/12/2-40.png");
+      background-size: cover;
+      background-position: center;
+    }
+
+    .font h1 {
+      font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+      font-weight: 300;
+    }
+
+    /* Custom Buttons */
+    .btn-custom {
       border: 2px solid #ffc107;
       background-color: black;
       color: white;
-      padding: 10px 20px;
+      padding: 10px 25px;
       border-radius: 30px;
-      
-    }
-    #btn1{
-      padding: 15px;
+      transition: all 0.3s ease;
     }
 
     .btn-custom:hover {
       background-color: #ffc107;
       color: black;
     }
-.restimg{
-    height: 100vh;
-    width: 100vw;
-    
-    justify-content: center;
-    text-align: center;
-    background-image: url("https://luxurylifestyleawards.com/wp-content/uploads/2025/12/2-40.png");
-    position: relative;
-    object-fit: cover;
-    object-position: 100%;
-    
-    
-}
-.font h1{
-    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
-    font-weight: 100;
-    font-size: 55px;
-    
-  
-    
-}
-.card{
-    width: 15rem;
-    gap:10 px;
-    margin: 15px;
-}
-.card img{ 
-    height: 370px;
-}
-.row{
-    margin-bottom: 20px;
-    margin-top: 0px;
-  }
-  .container{
-  font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
-    font-size: large;
-  }
-  #row1{
-      padding: 5px;
-      background-color: black;
-      color: aliceblue;
-    }
-    #colum{
-      padding: 10px;
-      text-align: center;
-      font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
-      font-size: 25px;
-    }
-    .bi{
-      margin-right: 10px;
-    }
-    .parent {
-      display: grid;
-      grid-template-rows: 500px 280px;
-      grid-template-columns: 300px 300px 350px 350px;
-      /* border: 1px solid black; */
-      justify-content: center;
-      gap: 1%;
 
+    /* Information Blocks */
+    .info-bar {
+      background-color: #000;
+      color: #f8f9fa;
     }
 
-    .child {
-      border: 1px solid black;
+    /* About Section Grid Elements */
+    .about-main-text {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .feature-box {
+      border: 1px solid #444;
+      border-radius: 10px;
+      padding: 25px;
+      height: 100%;
+      background: #1e1e1e;
+    }
+
+    .grid-img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
       border-radius: 10px;
     }
 
-    #box1 {
-      grid-row: 1/2;
-      grid-column: 1/3;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      font-size: 18px;
-    }
-
-    div>h1 {
-      font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
-      padding: 20px;
-      text-align: center;
-    }
-
-
-
-    #box2 {
-      grid-row: 1/2;
-      grid-column: 3/5;
-    }
-
-    #box3 {
-      grid-row: 2/3;
-      grid-column: 1/2;
-      text-align: center;
-      padding: 5px;
-      
-    }
-
-    #box4 {
-      grid-row: 2/3;
-      grid-column: 2/3;
-      text-align: center;
-      padding: 5px;
-    }
-
-    #box5 {
-      grid-row: 2/3;
-      grid-column: 3/4;
-      object-fit: cover;
-      
-      
-    
-    }
-
-    #box6 {
-      grid-row: 2/3;
-      grid-column: 4/5;
-      object-fit: cover;
-      
-    }
-    img{
-      height: 100%;
-      width: 100%;
-      object-fit: cover;
-      object-position: center;
-    }
+    /* Menu Styling */
     .menu-card {
-      border: 2px solid white;
-  background: #1e1e1e;
-  border-radius: 12px;
-  padding: 15px;
-  display: flex;
-  gap: 15px;
-  align-items: center;
-  transition: 0.3s;
-  
-}
-
-.menu-card:hover {
-  border: 1px solid orange;
-}
-
-.menu-img {
-  width: 90px;
-  height: 70px;
-  border-radius: 10px;
-  object-fit: cover;
-}
-
-.price {
-  color: orange;
-  font-weight: bold;
-  margin-left: auto;
-}
-
-.nav-tabs .nav-link {
-  color: #ccc;
-}
-
-.nav-tabs .nav-link.active {
-  color: orange;
-  border-bottom: 2px solid orange;
-  background: transparent;
-}
-.section-title {
-      text-align: center;
-      margin-bottom: 40px;
+      border: 1px solid #333;
+      background: #1e1e1e;
+      border-radius: 12px;
+      padding: 15px;
+      display: flex;
+      gap: 15px;
+      align-items: center;
+      transition: 0.3s;
+      height: 100%;
     }
+
+    .menu-card:hover {
+      border-color: orange;
+    }
+
+    .menu-img {
+      width: 80px;
+      height: 80px;
+      border-radius: 10px;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .price {
+      color: orange;
+      font-weight: bold;
+      margin-left: auto;
+    }
+
+    .nav-tabs {
+      border-bottom: 1px solid #333;
+    }
+
+    .nav-tabs .nav-link {
+      color: #ccc;
+      border: none;
+    }
+
+    .nav-tabs .nav-link.active {
+      color: orange;
+      border-bottom: 2px solid orange;
+      background: transparent;
+    }
+
+    /* Gallery Adjustments */
+    .gallery-card {
+      border: none;
+      background: transparent;
+      margin-bottom: 20px;
+    }
+
+    .gallery-card img {
+      height: 300px;
+      object-fit: cover;
+      border-radius: 10px;
+      transition: transform 0.3s ease;
+    }
+
+    .gallery-card img:hover {
+      transform: scale(1.03);
+    }
+
+    /* Form & Booking elements */
     .section-title h2 {
       font-weight: bold;
     }
+
     .underline {
       width: 80px;
       height: 4px;
       background: orange;
       margin: 10px auto;
     }
+
     .booking-card {
       background: #1a1a1a;
       border-radius: 15px;
       padding: 30px;
+      border: 1px solid #333;
     }
+
     .form-control, .form-select {
       background: transparent;
       color: white;
       border: 1px solid #555;
     }
-    .form-control::placeholder {
-      color: #ccc;
-    }
-    .btn-custom {
-      background: orange;
+
+    .form-control:focus, .form-select:focus {
+      background: #252525;
       color: white;
-      border: none;
+      border-color: orange;
+      box-shadow: none;
     }
+
     .rating-badge {
       position: absolute;
       top: 20px;
       right: 20px;
-      background: #111;
+      background: rgba(17, 17, 17, 0.85);
+      backdrop-filter: blur(5px);
       padding: 10px 15px;
       border-radius: 10px;
     }
+
     .img-box {
       position: relative;
     }
+
     .img-box img {
       width: 100%;
       border-radius: 15px;
+      object-fit: cover;
     }
-       footer{
-        width: 100%;
-        text-align: center;
-        padding: 50px;
-        color: white;
-        background-color: black;
-      }
-      footer p{
-        display: inline-block;
-        padding: 80px;
-        
 
-      }
-      #cards{
-        margin: 5px;
-      }
-
-
-
-</style>
+    footer {
+      background-color: black;
+      color: white;
+    }
+  </style>
 </head>
-<body class="text-white bg-dark " data-bs-theme="dark">
-    <nav class="navbar navbar-expand-lg bg-body-tertiary  ">
-  <div class="container-fluid">
-    <a class="navbar-brand fw-bold" href="#">Restro&Bar</a>
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown" aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
-      <span class="navbar-toggler-icon"></span>
-    </button>
-    <div class="collapse navbar-collapse" id="navbarNavDropdown">
-      <ul class="navbar-nav ms-lg-5"id="list">
+<body class="text-white bg-dark" data-bs-theme="dark">
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg bg-body-tertiary sticky-top">
+    <div class="container-fluid">
+      <a class="navbar-brand fw-bold text-warning" href="#">Restro&Bar</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown" aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNavDropdown">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-2">
+          <li class="nav-item"><a class="nav-link active" href="#">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#menu">Menu</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Specials</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Events</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Chefs</a></li>
+          <li class="nav-item"><a class="nav-link" href="#gallery">Gallery</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              More
+            </a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="#">Action</a></li>
+              <li><a class="dropdown-item" href="#">Another action</a></li>
+              <li><a class="dropdown-item" href="#">Something else here</a></li>
+            </ul>
+          </li>
+          <li class="nav-item ms-lg-2">
+            <a href="#booktable" class="btn btn-warning rounded-pill px-4">Book a Table</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="font restimg d-flex align-items-center text-center text-lg-start">
+    <div class="container">
+      <div class="row">
+        <div class="col-12 col-lg-8">
+          <h1 class="display-4 fw-bold">Welcome To <span class="text-warning">Restro&bar</span></h1>
+          <p class="lead fs-4">Delivering great food for more than 18 years!</p>
+          <div class="mt-4 d-flex flex-wrap justify-content-center justify-content-lg-start gap-3">
+            <a href="#menu" class="btn btn-custom">Our Menu</a>
+            <a href="#booktable" class="btn btn-custom">Book a Table</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Info Strip -->
+  <section class="info-bar py-4">
+    <div class="container">
+      <div class="row g-4 text-center">
+        <div class="col-12 col-md-4">
+          <i class="bi bi-clock-fill text-warning fs-3 mb-2 d-block"></i>
+          <h5 class="m-0">OPENING HOURS</h5>
+          <p class="text-muted m-0">MON-SUN : 11am-11pm</p>
+        </div>
+        <div class="col-12 col-md-4">
+          <i class="bi bi-telephone-fill text-warning fs-3 mb-2 d-block"></i>
+          <h5 class="m-0">RESERVATION</h5>
+          <p class="text-muted m-0">+(555)928 5678</p>
+        </div>
+        <div class="col-12 col-md-4">
+          <i class="bi bi-geo-alt-fill text-warning fs-3 mb-2 d-block"></i>
+          <h5 class="m-0">OUR LOCATION</h5>
+          <p class="text-muted m-0">455 Pimple Gurav Pune</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section class="py-5" id="about">
+    <div class="container">
+      <div class="text-center max-width-md mx-auto mb-5">
+        <h2 class="fw-bold"><span class="text-warning">---</span> About <span class="text-warning">---</span></h2>
+        <p class="lead fs-6 mt-3 text-secondary">
+          We are committed to sustainability and creativity, sourcing fresh ingredients locally and experimenting with eco-friendly practices. More than just a place to eat or drink, we are a social hub where culture, flavor, and fun meet.
+        </p>
+      </div>
+
+      <!-- About Matrix Responsive Grid -->
+      <div class="row g-4">
+        <div class="col-12 col-lg-6">
+          <div class="feature-box">
+            <h3 class="text-warning mb-3">Redefining Quality Through Innovation</h3>
+            <p class="about-main-text text-secondary">
+              Our menu is crafted to encourage shared dining, featuring fusion dishes, small plates, and signature snacks that pair perfectly with our innovative cocktails. From classic favorites to modern mixology trends, every drink tells a story.
+            </p>
+            <p class="about-main-text text-secondary m-0">
+              Beyond food and beverages, we bring entertainment to life with live music, DJs, and themed nights, making every visit memorable. Whether you're here for a casual hangout, a celebration, or simply to unwind, our resto-bar offers the perfect atmosphere.
+            </p>
+          </div>
+        </div>
+        
+        <div class="col-12 col-lg-6">
+          <img class="w-100 h-100 object-fit-cover rounded" style="min-height:300px;" src="https://img.freepik.com/free-photo/restaurant-interior_1127-3394.jpg?semt=ais_hybrid&w=740&q=80" alt="Restaurant Interior">
+        </div>
+
+        <div class="col-12 col-sm-6 col-lg-3">
+          <div class="feature-box text-center">
+            <i class="bi bi-gem text-warning fs-1 mb-2"></i>
+            <h4>Premium Quality</h4>
+            <p class="text-secondary small">Crafted with precision and elegance, our premium dishes transform dining into an experience of luxury.</p>
+          </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-lg-3">
+          <div class="feature-box text-center">
+            <i class="bi bi-lightning-charge-fill text-warning fs-1 mb-2"></i>
+            <h4>Rapid Delivery</h4>
+            <p class="text-secondary small">Experience elegance without the wait. Timeless craftsmanship delivered swiftly straight to your doorstep.</p>
+          </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-lg-3">
+          <img class="grid-img" src="https://img.freepik.com/premium-photo/outdoor-patio-dining-area-with-views-scenic-landscape_1079150-52609.jpg" alt="Outdoor View">
+        </div>
+
+        <div class="col-12 col-sm-6 col-lg-3">
+          <img class="grid-img" src="https://w0.peakpx.com/wallpaper/1019/191/HD-wallpaper-restaurant-and-bar-with-gorgeous-view-city-restaurant-view-bar.jpg" alt="City view bar">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Menu Section -->
+  <section class="py-5" id="menu">
+    <div class="container">
+      <h2 class="text-center mb-4 fw-bold">Our Menu</h2>
+      
+      <!-- Tabs Navigation -->
+      <ul class="nav nav-tabs justify-content-center mb-4 gap-2">
         <li class="nav-item">
-          <a class="nav-link active" aria-current="page" href="#">Home</a>
+          <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#all">All</button>
         </li>
         <li class="nav-item">
-          <a class="nav-link" href="#about">About</a>
+          <button class="nav-link" data-bs-toggle="tab" data-bs-target="#starters">Starters</button>
         </li>
         <li class="nav-item">
-          <a class="nav-link" href="#menu">Menu</a>
+          <button class="nav-link" data-bs-toggle="tab" data-bs-target="#main">Main Course</button>
         </li>
         <li class="nav-item">
-          <a class="nav-link" href="#">Specials</a>
+          <button class="nav-link" data-bs-toggle="tab" data-bs-target="#desserts">Desserts</button>
         </li>
-        <li class="nav-item">
-          <a class="nav-link" href="#">Events</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="#">Chefs</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="#gallery">Gallery</a>
-        </li>
-        <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-            Dropdown link
-          </a>
-          <ul class="dropdown-menu">
-            <li><a class="dropdown-item" href="#">Action</a></li>
-            <li><a class="dropdown-item" href="#">Another action</a></li>
-            <li><a class="dropdown-item" href="#">Something else here</a></li>
-          </ul>
-         
-        </li>
-        <a href="#booktable" id="btn1" class="btn btn-warning ms-3 rounded-pill" >Book a Table</a>
       </ul>
-    </div>
-  </div>
-</nav>
 
-<section class="font restimg d-flex align-items-center ">
-  <div class="container-fluid">
-  
-    <h1>Welcome To <span class="text-warning">Restro&bar</span></h1>
-     <p class="lead">Delivering great food for more than 18 years!</p>
-
-    <div class="mt-4">
-      <a href="#" class="btn btn-custom me-3">Our Menu</a>
-      <a href="#" class="btn btn-custom">Book a Table</a>
-    </div>
-  </div>
-</section>
-<span>
-  
-  <div class="row" id="row1">
-    <div class="col" id="colum"><i class="bi bi-clock-fill"></i>OPENING HOURS <br><p>MON-SUN : 11am-11pm</p>
-    </div>
-    <div class="col" id="colum"><i class="bi bi-telephone-fill"></i>
-    RESERVATION  <br>+(555)928 5678</div>
-    <div class="col" id="colum"><i class="bi bi-geo-alt-fill"></i>OUR LOCATION <br> 455 Pimple Gurav Pune</div>
-  </div>
-  
-</span>
-
-
-<!--About-->
-
-
-</section>
-<article class="tab" id="about">
-  <div class="container-fluid">
-    <section class="text-center m-5 ">
-      <h1>----About----</h1>
-      <p class="m-3"><b>We are committed to sustainability and creativity, sourcing fresh ingredients locally and experimenting with
-          eco-friendly practices. More than just a place to eat or drink, we are a social hub where culture, flavor, and
-          fun meet.This version balances professionalism with a lively tone, making it ideal for a project.</b>
-      </p>
-    </section>
-    <section class="info">
-      <div class="parent">
-        <div class="child " id="box1">
-          <h1>Redefining Quality Through Innovation</h1><br>
-          <p>Our menu is crafted to encourage shared dining, featuring fusion dishes, small plates, and signature snacks
-            that pair perfectly with our innovative cocktails. From classic favorites to modern mixology trends, every
-            drink tells a story.
-            Beyond food and beverages, we bring entertainment to life with live music, DJs, and themed nights, making
-            every visit memorable. Whether you're here for a casual hangout, a celebration, or simply to unwind, our
-            resto-bar offers the perfect atmosphere.
-            <br>
-
-            This version balances professionalism with a lively tone, making it ideal for a project.
-            Would you like me to also create a shorter tagline-style version for quick placement on posters, menus, or
-            the project cover page?
-          </p>
+      <!-- Content Panels -->
+      <div class="tab-content">
+        <!-- ALL -->
+        <div class="tab-pane fade show active" id="all">
+          <div class="row g-3">
+            <div class="col-12 col-md-6">
+              <div class="menu-card">
+                <img src="https://images.unsplash.com/photo-1604908176997-125f25cc6f3d" class="menu-img" alt="Bruschetta">
+                <div>
+                  <h6 class="mb-1">Bruschetta</h6>
+                  <small class="text-muted">Fresh tomato starter</small>
+                </div>
+                <div class="price">$12</div>
+              </div>
+            </div>
+            <div class="col-12 col-md-6">
+              <div class="menu-card">
+                <img src="https://images.unsplash.com/photo-1559847844-5315695dadae" class="menu-img" alt="Tempura Prawns">
+                <div>
+                  <h6 class="mb-1">Tempura Prawns</h6>
+                  <small class="text-muted">Crispy seafood</small>
+                </div>
+                <div class="price">$16</div>
+              </div>
+            </div>
+            <div class="col-12 col-md-6">
+              <div class="menu-card">
+                <img src="https://images.unsplash.com/photo-1544025162-d76694265947" class="menu-img" alt="Grilled Steak">
+                <div>
+                  <h6 class="mb-1">Grilled Steak</h6>
+                  <small class="text-muted">Juicy beef steak</small>
+                </div>
+                <div class="price">$30</div>
+              </div>
+            </div>
+            <div class="col-12 col-md-6">
+              <div class="menu-card">
+                <img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe" class="menu-img" alt="Salad Bowl">
+                <div>
+                  <h6 class="mb-1">Salad Bowl</h6>
+                  <small class="text-muted">Healthy veggies</small>
+                </div>
+                <div class="price">$18</div>
+              </div>
+            </div>
+            <div class="col-12 col-md-6">
+              <div class="menu-card">
+                <img src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092" class="menu-img" alt="Pasta Alfredo">
+                <div>
+                  <h6 class="mb-1">Pasta Alfredo</h6>
+                  <small class="text-muted">Creamy pasta</small>
+                </div>
+                <div class="price">$22</div>
+              </div>
+            </div>
+            <div class="col-12 col-md-6">
+              <div class="menu-card">
+                <img src="https://images.unsplash.com/photo-1605478371310-a9f1e96b4ff4" class="menu-img" alt="Chocolate Cake">
+                <div>
+                  <h6 class="mb-1">Chocolate Cake</h6>
+                  <small class="text-muted">Sweet dessert</small>
+                </div>
+                <div class="price">$10</div>
+              </div>
+            </div>
+          </div>
         </div>
-        <div class="child" id="box2"><img width="700px" height="500px"
-            src="https://img.freepik.com/free-photo/restaurant-interior_1127-3394.jpg?semt=ais_hybrid&w=740&q=80"
-            alt=""></div>
-        <div class="child" id="box3"><i class="bi bi-gem"style="font-size: 35px;"></i><br>
-          <h3>Primium Quality</h3>
-          <p>Crafted with precision and elegance, our premium dishes are more than tableware—they re a statement of
-            style. Designed for durability and timeless beauty, each piece transforms dining into an experience of
-            luxury. Whether for fine dining, special occasions.</p>
-        </div>
-        <div class="child" id="box4"><i class="bi bi-lightning-charge-fill" style="font-size: 35px;"></i><br>
-          <h3>Rapid Dilivery</h3>
-          <p>Experience elegance without the wait. Our premium dishes combine timeless craftsmanship with modern
-            convenience—crafted to elevate every meal and delivered swiftly to your doorstep. Because luxury should
-            never be delayed.</p>
-        </div>
-        <div class="child" id="box5"><img src="https://img.freepik.com/premium-photo/outdoor-patio-dining-area-with-views-scenic-landscape_1079150-52609.jpg"
-            alt=""></div>
-        <div class="child" id="box6"><img src="https://w0.peakpx.com/wallpaper/1019/191/HD-wallpaper-restaurant-and-bar-with-gorgeous-view-city-restaurant-view-bar.jpg" alt=""></div>
 
+        <!-- STARTERS -->
+        <div class="tab-pane fade" id="starters">
+          <div class="row g-3">
+            <div class="col-12 col-md-6">
+              <div class="menu-card">
+                <img src="https://images.unsplash.com/photo-1604908176997-125f25cc6f3d" class="menu-img" alt="Bruschetta">
+                <div><h6>Bruschetta</h6><small class="text-muted">Starter</small></div>
+                <div class="price">$12</div>
+              </div>
+            </div>
+            <div class="col-12 col-md-6">
+              <div class="menu-card">
+                <img src="https://images.unsplash.com/photo-1559847844-5315695dadae" class="menu-img" alt="Tempura Prawns">
+                <div><h6>Tempura Prawns</h6><small class="text-muted">Starter</small></div>
+                <div class="price">$16</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- MAIN COURSE -->
+        <div class="tab-pane fade" id="main">
+          <div class="row g-3">
+            <div class="col-12 col-md-6">
+              <div class="menu-card">
+                <img src="https://images.unsplash.com/photo-1544025162-d76694265947" class="menu-img" alt="Grilled Steak">
+                <div><h6>Grilled Steak</h6><small class="text-muted">Main dish</small></div>
+                <div class="price">$30</div>
+              </div>
+            </div>
+            <div class="col-12 col-md-6">
+              <div class="menu-card">
+                <img src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092" class="menu-img" alt="Pasta Alfredo">
+                <div><h6>Pasta Alfredo</h6><small class="text-muted">Main dish</small></div>
+                <div class="price">$22</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- DESSERTS -->
+        <div class="tab-pane fade" id="desserts">
+          <div class="row g-3">
+            <div class="col-12 col-md-6">
+              <div class="menu-card">
+                <img src="https://images.unsplash.com/photo-1605478371310-a9f1e96b4ff4" class="menu-img" alt="Chocolate Cake">
+                <div><h6>Chocolate Cake</h6><small class="text-muted">Dessert</small></div>
+                <div class="price">$10</div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
-    </section>
-</div>
-  </article>
-<!-- menu bar-->
+    </div>
+  </section>
 
-  <div class="container py-5">
-
-<h2 class="text-center mb-4 " id="menu">Our Menu</h2>
-
-<!-- NAV -->
-<ul class="nav nav-tabs justify-content-center mb-4">
-  <li class="nav-item">
-    <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#all">All</button>
-  </li>
-  <li class="nav-item">
-    <button class="nav-link" data-bs-toggle="tab" data-bs-target="#starters">Starters</button>
-  </li>
-  <li class="nav-item">
-    <button class="nav-link" data-bs-toggle="tab" data-bs-target="#main">Main Course</button>
-  </li>
-  <li class="nav-item">
-    <button class="nav-link" data-bs-toggle="tab" data-bs-target="#desserts">Desserts</button>
-  </li>
-</ul>
-
-<!-- CONTENT -->
-<div class="tab-content">
-
-<!-- ALL -->
-<div class="tab-pane fade show active" id="all">
-<div class="row g-3">
-
-<!-- Item -->
-<div class="col-md-6">
-<div class="menu-card">
-<img src="https://images.unsplash.com/photo-1604908176997-125f25cc6f3d" class="menu-img">
-<div>
-<h6>Bruschetta</h6>
-<small class="text-muted">Fresh tomato starter</small>
-</div>
-<div class="price">$12</div>
-</div>
-</div>
-
-<div class="col-md-6">
-<div class="menu-card">
-<img src="https://images.unsplash.com/photo-1559847844-5315695dadae" class="menu-img">
-<div>
-<h6>Tempura Prawns</h6>
-<small class="text-muted">Crispy seafood</small>
-</div>
-<div class="price">$16</div>
-</div>
-</div>
-
-<div class="col-md-6">
-<div class="menu-card">
-<img src="https://images.unsplash.com/photo-1544025162-d76694265947" class="menu-img">
-<div>
-<h6>Grilled Steak</h6>
-<small class="text-muted">Juicy beef steak</small>
-</div>
-<div class="price">$30</div>
-</div>
-</div>
-
-<div class="col-md-6">
-<div class="menu-card">
-<img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe" class="menu-img">
-<div>
-<h6>Salad Bowl</h6>
-<small class="text-muted">Healthy veggies</small>
-</div>
-<div class="price">$18</div>
-</div>
-</div>
-
-<div class="col-md-6">
-<div class="menu-card">
-<img src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092" class="menu-img">
-<div>
-<h6>Pasta Alfredo</h6>
-<small class="text-muted">Creamy pasta</small>
-</div>
-<div class="price">$22</div>
-</div>
-</div>
-
-<div class="col-md-6">
-<div class="menu-card">
-<img src="https://images.unsplash.com/photo-1605478371310-a9f1e96b4ff4" class="menu-img">
-<div>
-<h6>Chocolate Cake</h6>
-<small class="text-muted">Sweet dessert</small>
-</div>
-<div class="price">$10</div>
-</div>
-</div>
-
-</div>
-</div>
-
-<!-- STARTERS -->
-<div class="tab-pane fade" id="starters">
-<div class="menu-card mb-3">
-<img src="https://images.unsplash.com/photo-1604908176997-125f25cc6f3d" class="menu-img">
-<div>
-<h6>Bruschetta</h6>
-<small class="text-muted">Starter</small>
-</div>
-<div class="price">$12</div>
-</div>
-
-<div class="menu-card">
-<img src="https://images.unsplash.com/photo-1559847844-5315695dadae" class="menu-img">
-<div>
-<h6>Tempura Prawns</h6>
-<small class="text-muted">Starter</small>
-</div>
-<div class="price">$16</div>
-</div>
-</div>
-
-<!-- MAIN -->
- <div class="tab-pane fade" id="main">
-<div class="menu-card mb-3">
-<img src="https://images.unsplash.com/photo-1544025162-d76694265947" class="menu-img">
-<div>
-<h6>Grilled Steak</h6>
-<small>Main dish</small>
-</div>
-<div class="price">$30</div>
-</div>
-
-<div class="menu-card">
-<img src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092" class="menu-img">
-<div>
-<h6>Pasta Alfredo</h6>
-<small>Main dish</small>
-</div>
-<div class="price">$22</div>
-</div>
-</div>
-
-<!-- DESSERTS -->
-<div class="tab-pane fade" id="desserts">
-<div class="menu-card">
-<img src="https://images.unsplash.com/photo-1605478371310-a9f1e96b4ff4" class="menu-img">
-<div>
-<h6>Chocolate Cake</h6>
-<small>Dessert</small>
-</div>
-<div class="price">$10</div>
-</div>
-</div>
-
-</div>
-
-</div>
-
-
-
-
-
-
-<!--Galleryy-->
-
-
-<section class="container" id="gallery">
-  <div class="container-fluid">
-    <h1 class=" text-center p-5">---Gallery---</h1>
-    <div class="row">
+  <!-- Gallery Section -->
+  <section class="py-5" id="gallery">
+    <div class="container">
+      <h2 class="text-center mb-5 fw-bold">--- Gallery ---</h2>
+      <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-4">
         <div class="col">
-            <div class="card" style="width: 35rem;">
-  <img src="https://jeyakumarassociates.com/wp-content/uploads/2021/10/JKA-Abis-Restrobar-10.webp" class="card-img-top" alt="...">
-  
-</div>
-</div>
-         <div class="col">
-            <div class="card" style="width: 35rem;">
-  <img src="https://jeyakumarassociates.com/wp-content/uploads/2021/10/JKA-Abis-Restrobar-7.webp" class="card-img-top" alt="...">
-</div></div>
-       <div class="col">
-        <div class="card" style="width: 35rem;">
-  <img src="https://b.zmtcdn.com/data/pictures/7/20066087/a97a9dba0a04a7cb73e2358deb1cb518.jpg" class="card-img-top" alt="...">
-</div></div>
-<div class="col">
-    <div class="card" style="width: 35rem;">
-  <img src="https://jeyakumarassociates.com/wp-content/uploads/2021/10/JKA-Abis-Restrobar-6.webp" class="card-img-top" alt="...">
-</div></div>
-    
-   
-
-    
-      <!-- <div class="row" id="cards"> -->
+          <div class="card gallery-card">
+            <img src="https://jeyakumarassociates.com/wp-content/uploads/2021/10/JKA-Abis-Restrobar-10.webp" class="card-img-top" alt="Gallery item">
+          </div>
+        </div>
         <div class="col">
-            <div class="card" style="width: 35rem;">
-<img src="https://dineout-media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto/v1677593206/7b74f66422fe5054b103856e26d84b7a.webp" class="card-img-top" alt="...">
-</div>
-</div>
-          <div class="col"><div class="card" style="width: 35rem;">
-  <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRPMiCI73nmY0hnh-sJZMlpJymQXT_R2yashw&s" class="card-img-top" alt="...">
-</div></div>
-</div>
-  </div>    
-
-</section>
-
-
-
-
-
-
-
-
-
-<!-- booking Sections-->
-
-<div class="container py-5">
-
-  <!-- Title -->
-  <div class="section-title" id="booktable">
-    <h2>Book A Table</h2>
-    <div class="underline"></div>
-    <p>Reserve your table easily and enjoy your meal</p>
-  </div>
-
-  <div class="row g-4 align-items-center">
-
-    <!-- Image -->
-    <div class="col-lg-6">
-      <div class="img-box">
-        <img src="https://b.zmtcdn.com/data/pictures/0/21208830/38c736688938432e65d378a6952aa65a.jpg?fit=around|750:500&crop=750:500;*,*" alt="Restaurant">
-
-        <!-- Rating -->
-        <div class="rating-badge">
-          ⭐ 4.9 Rating <br>
-          <small>850+ Reviews</small>
+          <div class="card gallery-card">
+            <img src="https://jeyakumarassociates.com/wp-content/uploads/2021/10/JKA-Abis-Restrobar-7.webp" class="card-img-top" alt="Gallery item">
+          </div>
+        </div>
+        <div class="col">
+          <div class="card gallery-card">
+            <img src="https://b.zmtcdn.com/data/pictures/7/20066087/a97a9dba0a04a7cb73e2358deb1cb518.jpg" class="card-img-top" alt="Gallery item">
+          </div>
+        </div>
+        <div class="col">
+          <div class="card gallery-card">
+            <img src="https://jeyakumarassociates.com/wp-content/uploads/2021/10/JKA-Abis-Restrobar-6.webp" class="card-img-top" alt="Gallery item">
+          </div>
+        </div>
+        <div class="col">
+          <div class="card gallery-card">
+            <img src="https://dineout-media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto/v1677593206/7b74f66422fe5054b103856e26d84b7a.webp" class="card-img-top" alt="Gallery item">
+          </div>
+        </div>
+        <div class="col">
+          <div class="card gallery-card">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRPMiCI73nmY0hnh-sJZMlpJymQXT_R2yashw&s" class="card-img-top" alt="Gallery item">
+          </div>
         </div>
       </div>
     </div>
+  </section>
 
-    <!-- Form -->
-    <div class="col-lg-6">
-      <div class="booking-card">
-
-        <button class="btn btn-custom mb-3">📅 Book Your Table</button>
-
-        <h3>Secure Your Spot Tonight</h3>
-        <p>Fill the form below to reserve your table quickly.</p>
-
-        <form>
-          <div class="mb-3">
-            <input type="text" class="form-control" placeholder="Your Name">
-          </div>
-
-          <div class="row">
-            <div class="col-md-6 mb-3">
-              <input type="email" class="form-control" placeholder="Email Address">
-            </div>
-            <div class="col-md-6 mb-3">
-              <input type="tel" class="form-control" placeholder="Phone">
-            </div>
-          </div>
-
-          <div class="row">
-            <div class="col-md-6 mb-3">
-              <input type="date" class="form-control">
-            </div>
-            <div class="col-md-6 mb-3">
-              <input type="time" class="form-control">
-            </div>
-          </div>
-
-          <div class="row">
-            <div class="col-md-6 mb-3">
-              <select class="form-select">
-                <option>Party Size</option>
-                <option>1 Person</option>
-                <option>2 People</option>
-                <option>5+ People</option>
-              </select>
-            </div>
-
-            <div class="col-md-6 mb-3">
-              <select class="form-select">
-                <option>Event Type</option>
-                <option>Birthday</option>
-                <option>Meeting</option>
-                <option>Dinner</option>
-              </select>
-            </div>
-          </div>
-
-          <button class="btn btn-custom w-100">Book Now</button>
-        </form>
-
-      </div>
+  <!-- Booking Section -->
+  <div class="container py-5" id="booktable">
+    <div class="section-title text-center">
+      <h2>Book A Table</h2>
+      <div class="underline"></div>
+      <p class="text-secondary">Reserve your table easily and enjoy your meal</p>
     </div>
 
+    <div class="row g-4 align-items-center mt-2">
+      <!-- Image & Badge Container -->
+      <div class="col-12 col-lg-6">
+        <div class="img-box">
+          <img src="https://b.zmtcdn.com/data/pictures/0/21208830/38c736688938432e65d378a6952aa65a.jpg?fit=around|750:500&crop=750:500;*,*" alt="Restaurant table">
+          <div class="rating-badge text-white text-center">
+            ⭐ 4.9 Rating <br>
+            <small class="text-muted">850+ Reviews</small>
+          </div>
+        </div>
+      </div>
+
+      <!-- Form Container -->
+      <div class="col-12 col-lg-6">
+        <div class="booking-card">
+          <button class="btn btn-custom mb-3">📅 Book Your Table</button>
+          <h3>Secure Your Spot Tonight</h3>
+          <p class="text-muted small">Fill the form below to reserve your table quickly.</p>
+
+          <form>
+            <div class="mb-3">
+              <input type="text" class="form-control" placeholder="Your Name">
+            </div>
+
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <input type="email" class="form-control" placeholder="Email Address">
+              </div>
+              <div class="col-md-6 mb-3">
+                <input type="tel" class="form-control" placeholder="Phone">
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <input type="date" class="form-control">
+              </div>
+              <div class="col-md-6 mb-3">
+                <input type="time" class="form-control">
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <select class="form-select">
+                  <option selected disabled>Party Size</option>
+                  <option>1 Person</option>
+                  <option>2 People</option>
+                  <option>5+ People</option>
+                </select>
+              </div>
+              <div class="col-md-6 mb-3">
+                <select class="form-select">
+                  <option selected disabled>Event Type</option>
+                  <option>Birthday</option>
+                  <option>Meeting</option>
+                  <option>Dinner</option>
+                </select>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-warning w-100 fw-bold py-2 mt-2">Book Now</button>
+          </form>
+        </div>
+      </div>
+    </div>
   </div>
 
+  <!-- Footer -->
+  <footer class="py-5 mt-5">
+    <div class="container text-center">
+      <hr class="border-secondary">
+      <p class="m-0 py-3 text-secondary">© Designed by Manish Desale</p>
+      <hr class="border-secondary">
+    </div>
+  </footer>
 
-
-
-<!-- footer section-->
-</div>
-  <footer>
-      <hr>
-      <p>© Designed by Manish Desale</p>
-      <hr>
-    </footer>
-
-
-
-
-
+  <!-- Bootstrap 5.3.3 Bundle with Popper JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
